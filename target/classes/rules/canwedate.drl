@@ -1,0 +1,728 @@
+package rules
+
+import com.canwedate.ui.DialogGateway;
+import java.util.Arrays;
+
+global DialogGateway ui;
+
+declare RelationshipCategory
+    value : String
+end
+
+declare RelatedStatus
+    value : String
+end
+
+declare BloodStatus
+    value : String
+end
+
+declare RelationshipType
+    value : String
+end
+
+declare Situation
+    topic : String
+    answer : String
+end
+
+declare Verdict
+    code : String
+end
+
+
+rule "Pytanie: Relacje"
+    when
+        not RelationshipCategory()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_CATEGORY", Arrays.asList("PROFESSIONAL", "OTHER", "PERSONAL"));
+        insert(new RelationshipCategory(ans));
+end
+
+
+rule "Professional"
+    when
+        RelationshipCategory(value == "PROFESSIONAL")
+        not RelationshipType()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATION_PROFESSIONAL", Arrays.asList(
+            "COSTAR", "STALKER", "THERAPIST", "SOCIAL_WORKER", "LANDLORD",
+            "PHYSICIAN", "BOSS_COWORKER", "PROFESSOR", "STUDENT", "TEACHER"
+        ));
+        insert(new RelationshipType(ans));
+end
+
+rule "Costar Publicity"
+    when
+        RelationshipType(value == "COSTAR")
+        not Situation(topic == "PUBLICITY")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_COSTAR_PUBLICITY", Arrays.asList("YES", "NO"));
+        insert(new Situation("PUBLICITY", ans));
+end
+
+rule "Stalker Restraining Order"
+    when
+        RelationshipType(value == "STALKER")
+        not Situation(topic == "RESTRAINING_ORDER")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STALKER_RESTRAINING_ORDER", Arrays.asList("YES", "NO"));
+        insert(new Situation("RESTRAINING_ORDER", ans));
+end
+
+rule "Stalker Only One Love"
+    when
+        RelationshipType(value == "STALKER")
+        Situation(topic == "RESTRAINING_ORDER", answer == "YES")
+        not Situation(topic == "ONLY_ONE_LOVE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STALKER_LOVE", Arrays.asList("TODAY", "NEVER"));
+        insert(new Situation("ONLY_ONE_LOVE", ans));
+end
+
+rule "Therapist Crazy"
+    when
+        RelationshipType(value == "THERAPIST")
+        not Situation(topic == "CRAZY_THERAPIST")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_THERAPIST_CRAZY", Arrays.asList("MAYBE_A_LITTLE", "I_DONT_THINK_SO"));
+        insert(new Situation("CRAZY_THERAPIST", ans));
+end
+
+rule "Social Worker Kids"
+    when
+        RelationshipType(value == "SOCIAL_WORKER")
+        not Situation(topic == "GET_KIDS_BACK")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_SOCIAL_WORKER_KIDS", Arrays.asList("YES", "NO"));
+        insert(new Situation("GET_KIDS_BACK", ans));
+end
+
+rule "Landlord City"
+    when
+        RelationshipType(value == "LANDLORD")
+        not Situation(topic == "NY_OR_SF")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_LANDLORD_CITY", Arrays.asList("YES", "NO"));
+        insert(new Situation("NY_OR_SF", ans));
+end
+
+rule "Physician Health Risk"
+    when
+        RelationshipType(value == "PHYSICIAN")
+        not Situation(topic == "HEALTH_RISK")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_PHYSICIAN_HEALTH", Arrays.asList("YES", "NO"));
+        insert(new Situation("HEALTH_RISK", ans));
+end
+
+rule "Student Teach Level"
+    when
+        RelationshipType(value == "STUDENT")
+        not Situation(topic == "TEACH_LEVEL")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STUDENT_TEACH_LEVEL", Arrays.asList("COLLEGE", "ANYTHING_BELOW_COLLEGE"));
+        insert(new Situation("TEACH_LEVEL", ans));
+end
+
+rule "Student Minor"
+    when
+        RelationshipType(value == "STUDENT")
+        Situation(topic == "TEACH_LEVEL", answer == "ANYTHING_BELOW_COLLEGE")
+        not Situation(topic == "SEX_WITH_MINOR")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STUDENT_MINOR", Arrays.asList("YEAH", "NO_OF_COURSE_NOT"));
+        insert(new Situation("SEX_WITH_MINOR", ans));
+end
+
+rule "Job Sucks"
+    when
+        not Verdict()
+        not Situation(topic == "JOB_SUCKS")
+        (
+            RelationshipType(value == "BOSS_COWORKER")
+            or
+            (RelationshipType(value == "STUDENT") and Situation(topic == "TEACH_LEVEL", answer == "COLLEGE"))
+        )
+    then
+        String ans = ui.askQuestion("Q_JOB_SUCKS", Arrays.asList("YES", "NO"));
+        insert(new Situation("JOB_SUCKS", ans));
+end
+
+
+rule "Other"
+    when
+        RelationshipCategory(value == "OTHER")
+        not RelationshipType()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATION_OTHER", Arrays.asList(
+            "GHOST", "BEST_FRIENDS_EX", "GAME_CONSOLE", "PET_ANIMAL", "LOVEBOT"
+        ));
+        insert(new RelationshipType(ans));
+end
+
+rule "Ghost Movie"
+    when
+        RelationshipType(value == "GHOST")
+        not Situation(topic == "GHOST_MOVIE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_GHOST_MOVIE", Arrays.asList("YES_EXACTLY_LIKE_THAT", "NO_NOTHING_LIKE_THAT"));
+        insert(new Situation("GHOST_MOVIE", ans));
+end
+
+rule "Ghost Living"
+    when
+        RelationshipType(value == "GHOST")
+        Situation(topic == "GHOST_MOVIE", answer == "NO_NOTHING_LIKE_THAT")
+        not Situation(topic == "GHOST_LIVING")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_GHOST_LIVING", Arrays.asList("YES", "NO"));
+        insert(new Situation("GHOST_LIVING", ans));
+end
+
+rule "Ex How Long"
+    when
+        RelationshipType(value == "BEST_FRIENDS_EX")
+        not Situation(topic == "EX_HOW_LONG")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_EX_HOW_LONG", Arrays.asList("TECHNICALLY_HAVENT", "BEEN_AWHILE"));
+        insert(new Situation("EX_HOW_LONG", ans));
+end
+
+rule "Ex Friends Or Enemies"
+    when
+        RelationshipType(value == "BEST_FRIENDS_EX")
+        Situation(topic == "EX_HOW_LONG", answer == "BEEN_AWHILE")
+        not Situation(topic == "EX_FRIENDS_OR_ENEMIES")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_EX_FRIENDS_OR_ENEMIES", Arrays.asList("SWORN_TO_KILL", "FRIENDLY_ENOUGH"));
+        insert(new Situation("EX_FRIENDS_OR_ENEMIES", ans));
+end
+
+rule "Console Age"
+    when
+        RelationshipType(value == "GAME_CONSOLE")
+        not Situation(topic == "CONSOLE_AGE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_CONSOLE_AGE", Arrays.asList("UNDER_18", "OVER_18"));
+        insert(new Situation("CONSOLE_AGE", ans));
+end
+
+rule "Console Alone"
+    when
+        RelationshipType(value == "GAME_CONSOLE")
+        Situation(topic == "CONSOLE_AGE", answer == "OVER_18")
+        not Situation(topic == "CONSOLE_ALONE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_CONSOLE_ALONE", Arrays.asList("YES", "NO"));
+        insert(new Situation("CONSOLE_ALONE", ans));
+end
+
+rule "Animal Seriously"
+    when
+        RelationshipType(value == "PET_ANIMAL")
+        not Situation(topic == "ANIMAL_SERIOUSLY")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_ANIMAL_SERIOUSLY", Arrays.asList("YES", "NO"));
+        insert(new Situation("ANIMAL_SERIOUSLY", ans));
+end
+
+rule "Animal Not Date Per Se"
+    when
+        RelationshipType(value == "PET_ANIMAL")
+        Situation(topic == "ANIMAL_SERIOUSLY", answer == "NO")
+        not Situation(topic == "ANIMAL_NOT_DATE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_ANIMAL_NOT_DATE", Arrays.asList("CONTINUE"));
+        insert(new Situation("ANIMAL_NOT_DATE", ans));
+end
+
+rule "Animal Farmer"
+    when
+        RelationshipType(value == "PET_ANIMAL")
+        Situation(topic == "ANIMAL_SERIOUSLY", answer == "YES")
+        not Situation(topic == "ANIMAL_FARMER")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_ANIMAL_FARMER", Arrays.asList("YES", "NO"));
+        insert(new Situation("ANIMAL_FARMER", ans));
+end
+
+rule "Lovebot Japan"
+    when
+        RelationshipType(value == "LOVEBOT")
+        not Situation(topic == "LOVEBOT_JAPAN")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_LOVEBOT_JAPAN", Arrays.asList("YES", "NO"));
+        insert(new Situation("LOVEBOT_JAPAN", ans));
+end
+
+rule "Lovebot Move"
+    when
+        RelationshipType(value == "LOVEBOT")
+        Situation(topic == "LOVEBOT_JAPAN", answer == "NO")
+        not Situation(topic == "LOVEBOT_MOVE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_LOVEBOT_MOVE", Arrays.asList("YES", "NO"));
+        insert(new Situation("LOVEBOT_MOVE", ans));
+end
+
+
+rule "Personal Related"
+    when
+        RelationshipCategory(value == "PERSONAL")
+        not RelatedStatus()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_PERSONAL_RELATED", Arrays.asList("YES", "NO"));
+        insert(new RelatedStatus(ans));
+end
+
+rule "Related By Blood"
+    when
+        RelationshipCategory(value == "PERSONAL")
+        RelatedStatus(value == "YES")
+        not BloodStatus()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATED_BY_BLOOD", Arrays.asList("YES", "NO"));
+        insert(new BloodStatus(ans));
+end
+
+rule "Blood Relation Type"
+    when
+        RelatedStatus(value == "YES")
+        BloodStatus(value == "YES")
+        not RelationshipType()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATION_BLOOD", Arrays.asList(
+            "CLOSE_BLOOD_RELATIVE", "DISTANT_BLOOD_RELATIVE"
+        ));
+        insert(new RelationshipType(ans));
+end
+
+rule "Distant Love Or Desperate"
+    when
+        RelationshipType(value == "DISTANT_BLOOD_RELATIVE")
+        not Situation(topic == "LOVE_OR_DESPERATE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_DISTANT_LOVE_OR_DESPERATE", Arrays.asList("GOD_SO_DESPERATE", "REALLY_LOVE"));
+        insert(new Situation("LOVE_OR_DESPERATE", ans));
+end
+
+rule "Question: Distant Sparsely Populated"
+    when
+        RelationshipType(value == "DISTANT_BLOOD_RELATIVE")
+        Situation(topic == "LOVE_OR_DESPERATE", answer == "REALLY_LOVE")
+        not Situation(topic == "SPARSE_OR_SOUTH")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_DISTANT_SOUTH", Arrays.asList("YES", "NO"));
+        insert(new Situation("SPARSE_OR_SOUTH", ans));
+end
+
+rule "Non-Blood Relation Type"
+    when
+        RelatedStatus(value == "YES")
+        BloodStatus(value == "NO")
+        not RelationshipType()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATION_NON_BLOOD", Arrays.asList(
+            "BROTHERS_WIFES_COUSIN", "STEP_OR_ADOPTED"
+        ));
+        insert(new RelationshipType(ans));
+end
+
+rule "Step Parents Married"
+    when
+        RelationshipType(value == "STEP_OR_ADOPTED")
+        not Situation(topic == "PARENTS_MARRIED")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STEP_PARENTS_MARRIED", Arrays.asList("YES", "NO"));
+        insert(new Situation("PARENTS_MARRIED", ans));
+end
+
+rule "Step Woody Allen"
+    when
+        RelationshipType(value == "STEP_OR_ADOPTED")
+        Situation(topic == "PARENTS_MARRIED", answer == "YES")
+        not Situation(topic == "WOODY_ALLEN")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STEP_WOODY_ALLEN", Arrays.asList("YES", "NO"));
+        insert(new Situation("WOODY_ALLEN", ans));
+end
+
+rule "Step Grew Up Together"
+    when
+        RelationshipType(value == "STEP_OR_ADOPTED")
+        Situation(topic == "PARENTS_MARRIED", answer == "NO")
+        not Situation(topic == "GREW_UP_TOGETHER")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_STEP_GREW_UP", Arrays.asList("YES", "NO"));
+        insert(new Situation("GREW_UP_TOGETHER", ans));
+end
+
+rule "Personal Unrelated Type"
+    when
+        RelationshipCategory(value == "PERSONAL")
+        RelatedStatus(value == "NO")
+        not RelationshipType()
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_RELATION_PERSONAL_UNRELATED", Arrays.asList(
+            "MISSED_CONNECTION", "BEST_FRIENDS_SIBLING", "DEALER", "ROOMMATE",
+            "SOULMATE", "CELLMATE", "DUNGEON_MASTER", "HIGH_SCHOOL_CRUSH"
+        ));
+        insert(new RelationshipType(ans));
+end
+
+rule "Missed Connection Lonely"
+    when
+        RelationshipType(value == "MISSED_CONNECTION")
+        not Situation(topic == "HOW_LONELY")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_MISSED_LONELY", Arrays.asList("A_LITTLE", "NOT_AT_ALL"));
+        insert(new Situation("HOW_LONELY", ans));
+end
+
+rule "Best Friend Sibling Crazy"
+    when
+        RelationshipType(value == "BEST_FRIENDS_SIBLING")
+        not Situation(topic == "CRAZY_SIBLING")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_SIBLING_CRAZY", Arrays.asList("I_DONT_THINK_SO", "A_LITTLE"));
+        insert(new Situation("CRAZY_SIBLING", ans));
+end
+
+rule "Dealer High"
+    when
+        RelationshipType(value == "DEALER")
+        not Situation(topic == "GET_HIGH")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_DEALER_HIGH", Arrays.asList("YES", "NO"));
+        insert(new Situation("GET_HIGH", ans));
+end
+
+rule "Roommate Drama"
+    when
+        RelationshipType(value == "ROOMMATE")
+        not Situation(topic == "LIKE_DRAMA")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_ROOMMATE_DRAMA", Arrays.asList("YES", "NO"));
+        insert(new Situation("LIKE_DRAMA", ans));
+end
+
+rule "Soulmate Done"
+    when
+        RelationshipType(value == "SOULMATE")
+        not Situation(topic == "DONE_WITH_OTHERS")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_SOULMATE_DONE", Arrays.asList("YES", "NO"));
+        insert(new Situation("DONE_WITH_OTHERS", ans));
+end
+
+rule "Cellmate Choice"
+    when
+        RelationshipType(value == "CELLMATE")
+        not Situation(topic == "HAVE_A_CHOICE")
+        not Verdict()
+    then
+        String ans = ui.askQuestion("Q_CELLMATE_CHOICE", Arrays.asList("YES", "NO"));
+        insert(new Situation("HAVE_A_CHOICE", ans));
+end
+
+
+rule "Robert Pattinson"
+    when
+        not Verdict()
+        RelationshipType(value == "COSTAR")
+        Situation(topic == "PUBLICITY", answer == "YES")
+    then
+        insert(new Verdict("VERDICT_HI_ROBERT_PATTINSON"));
+end
+
+rule "Sex Tape"
+    when
+        not Verdict()
+        RelationshipType(value == "COSTAR")
+        Situation(topic == "PUBLICITY", answer == "NO")
+    then
+        insert(new Verdict("VERDICT_SEX_TAPE"));
+end
+
+rule "Do Whatever It Takes"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "SOCIAL_WORKER") and Situation(topic == "GET_KIDS_BACK", answer == "YES"))
+            or
+            (RelationshipType(value == "LANDLORD") and Situation(topic == "NY_OR_SF", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_DO_WHATEVER_IT_TAKES"));
+end
+
+rule "Probably Better Not"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "STALKER") and Situation(topic == "RESTRAINING_ORDER", answer == "NO"))
+            or
+            (RelationshipType(value == "STALKER") and Situation(topic == "ONLY_ONE_LOVE", answer == "NEVER"))
+            or
+            (RelationshipType(value == "THERAPIST") and Situation(topic == "CRAZY_THERAPIST", answer == "MAYBE_A_LITTLE"))
+            or
+            (RelationshipType(value == "SOCIAL_WORKER") and Situation(topic == "GET_KIDS_BACK", answer == "NO"))
+            or
+            (RelationshipType(value == "LANDLORD") and Situation(topic == "NY_OR_SF", answer == "NO"))
+            or
+            (RelationshipType(value == "PHYSICIAN") and Situation(topic == "HEALTH_RISK", answer == "YES"))
+            or
+            Situation(topic == "JOB_SUCKS", answer == "NO")
+            or
+            (RelationshipType(value == "GHOST") and Situation(topic == "GHOST_LIVING", answer == "NO"))
+            or
+            (RelationshipType(value == "DEALER") and Situation(topic == "GET_HIGH", answer == "NO"))
+            or
+            (RelationshipType(value == "ROOMMATE") and Situation(topic == "LIKE_DRAMA", answer == "NO"))
+            or
+            (RelationshipType(value == "SOULMATE") and Situation(topic == "DONE_WITH_OTHERS", answer == "NO"))
+            or
+            (RelationshipType(value == "CELLMATE") and Situation(topic == "HAVE_A_CHOICE", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_PROBABLY_BETTER_NOT"));
+end
+
+rule "Go For It Icons"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "STALKER") and Situation(topic == "ONLY_ONE_LOVE", answer == "TODAY"))
+            or
+            (RelationshipType(value == "THERAPIST") and Situation(topic == "CRAZY_THERAPIST", answer == "I_DONT_THINK_SO"))
+            or
+            (RelationshipType(value == "PHYSICIAN") and Situation(topic == "HEALTH_RISK", answer == "NO"))
+            or
+            RelationshipType(value == "PROFESSOR")
+            or
+            Situation(topic == "JOB_SUCKS", answer == "YES")
+            or
+            (RelationshipType(value == "MISSED_CONNECTION") and Situation(topic == "HOW_LONELY", answer == "A_LITTLE"))
+            or
+            (RelationshipType(value == "BEST_FRIENDS_SIBLING") and Situation(topic == "CRAZY_SIBLING", answer == "A_LITTLE"))
+            or
+            (RelationshipType(value == "DEALER") and Situation(topic == "GET_HIGH", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_GO_FOR_IT_ICONS"));
+end
+
+rule "Thought Crime"
+    when
+        not Verdict()
+        RelationshipType(value == "STUDENT")
+        Situation(topic == "SEX_WITH_MINOR", answer == "YEAH" || answer == "NO_OF_COURSE_NOT")
+    then
+        insert(new Verdict("VERDICT_THOUGHT_CRIME"));
+end
+
+rule "Fuck That Ghost"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "GHOST") and Situation(topic == "GHOST_MOVIE", answer == "YES_EXACTLY_LIKE_THAT"))
+            or
+            (RelationshipType(value == "GHOST") and Situation(topic == "GHOST_LIVING", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_FUCK_THAT_GHOST"));
+end
+
+rule "Clear With Friend"
+    when
+        not Verdict()
+        RelationshipType(value == "BEST_FRIENDS_EX")
+        Situation(topic == "EX_FRIENDS_OR_ENEMIES", answer == "FRIENDLY_ENOUGH")
+    then
+        insert(new Verdict("VERDICT_CLEAR_WITH_FRIEND"));
+end
+
+rule "Game On"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "GAME_CONSOLE") and Situation(topic == "CONSOLE_AGE", answer == "UNDER_18"))
+            or
+            (RelationshipType(value == "GAME_CONSOLE") and Situation(topic == "CONSOLE_ALONE", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_GAME_ON"));
+end
+
+rule "Take A Shower"
+    when
+        not Verdict()
+        RelationshipType(value == "GAME_CONSOLE")
+        Situation(topic == "CONSOLE_ALONE", answer == "NO")
+    then
+        insert(new Verdict("VERDICT_TAKE_A_SHOWER"));
+end
+
+rule "Keep On Downlow"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "PET_ANIMAL") and Situation(topic == "ANIMAL_FARMER", answer == "YES"))
+            or
+            (RelationshipType(value == "LOVEBOT") and Situation(topic == "LOVEBOT_JAPAN", answer == "YES"))
+            or
+            (RelationshipType(value == "LOVEBOT") and Situation(topic == "LOVEBOT_MOVE", answer == "YES"))
+            or
+            (RelationshipType(value == "DISTANT_BLOOD_RELATIVE") and Situation(topic == "SPARSE_OR_SOUTH", answer == "YES"))
+            or
+            (RelationshipType(value == "STEP_OR_ADOPTED") and Situation(topic == "GREW_UP_TOGETHER", answer == "NO"))
+        )
+    then
+        insert(new Verdict("VERDICT_KEEP_ON_DOWNLOW"));
+end
+
+rule "Absolutely Not"
+    when
+        not Verdict()
+        (
+            RelationshipType(value == "TEACHER")
+            or
+            (RelationshipType(value == "BEST_FRIENDS_EX") and Situation(topic == "EX_HOW_LONG", answer == "TECHNICALLY_HAVENT"))
+            or
+            (RelationshipType(value == "BEST_FRIENDS_EX") and Situation(topic == "EX_FRIENDS_OR_ENEMIES", answer == "SWORN_TO_KILL"))
+            or
+            (RelationshipType(value == "PET_ANIMAL") and Situation(topic == "ANIMAL_NOT_DATE", answer == "CONTINUE"))
+            or
+            (RelationshipType(value == "PET_ANIMAL") and Situation(topic == "ANIMAL_FARMER", answer == "NO"))
+            or
+            (RelationshipType(value == "LOVEBOT") and Situation(topic == "LOVEBOT_MOVE", answer == "NO"))
+            or
+            RelationshipType(value == "CLOSE_BLOOD_RELATIVE")
+            or
+            (RelationshipType(value == "STEP_OR_ADOPTED") and Situation(topic == "WOODY_ALLEN", answer == "NO"))
+            or
+            (RelationshipType(value == "STEP_OR_ADOPTED") and Situation(topic == "GREW_UP_TOGETHER", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_ABSOLUTELY_NOT"));
+end
+
+rule "Hang In There"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "DISTANT_BLOOD_RELATIVE") and Situation(topic == "LOVE_OR_DESPERATE", answer == "GOD_SO_DESPERATE"))
+            or
+            (RelationshipType(value == "DISTANT_BLOOD_RELATIVE") and Situation(topic == "SPARSE_OR_SOUTH", answer == "NO"))
+        )
+    then
+        insert(new Verdict("VERDICT_HANG_IN_THERE"));
+end
+
+rule "Make It Happen"
+    when
+        not Verdict()
+        (
+            RelationshipType(value == "BROTHERS_WIFES_COUSIN")
+            or
+            (RelationshipType(value == "STEP_OR_ADOPTED") and Situation(topic == "WOODY_ALLEN", answer == "YES"))
+        )
+    then
+        insert(new Verdict("VERDICT_MAKE_IT_HAPPEN"));
+end
+
+rule "Bad Liar"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "MISSED_CONNECTION") and Situation(topic == "HOW_LONELY", answer == "NOT_AT_ALL"))
+            or
+            (RelationshipType(value == "BEST_FRIENDS_SIBLING") and Situation(topic == "CRAZY_SIBLING", answer == "I_DONT_THINK_SO"))
+        )
+    then
+        insert(new Verdict("VERDICT_BAD_LIAR"));
+end
+
+rule "Awesome Roommate"
+    when
+        not Verdict()
+        RelationshipType(value == "ROOMMATE")
+        Situation(topic == "LIKE_DRAMA", answer == "YES")
+    then
+        insert(new Verdict("VERDICT_AWESOME_ROOMMATE"));
+end
+
+rule "Pretty Obvious"
+    when
+        not Verdict()
+        (
+            (RelationshipType(value == "SOULMATE") and Situation(topic == "DONE_WITH_OTHERS", answer =="YES"))
+            or
+            (RelationshipType(value == "CELLMATE") and Situation(topic == "HAVE_A_CHOICE", answer == "NO"))
+        )
+    then
+        insert(new Verdict("VERDICT_PRETTY_OBVIOUS"));
+end
+
+rule "Dungeon Master"
+    when
+        not Verdict()
+        RelationshipType(value == "DUNGEON_MASTER")
+    then
+        insert(new Verdict("VERDICT_DUNGEON_MASTER"));
+end
+
+rule "Missed The Point"
+    when
+        not Verdict()
+        RelationshipType(value == "HIGH_SCHOOL_CRUSH")
+    then
+        insert(new Verdict("VERDICT_MISSED_THE_POINT"));
+end
+
+
+rule "Display Verdict"
+    when
+        Verdict(resultCode : code)
+    then
+        ui.showVerdict(resultCode);
+end

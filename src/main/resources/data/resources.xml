@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <ui>
+        <entry key="app.title">Can We Date?</entry>
+        <entry key="app.subtitle">The Morning News — Decision System</entry>
+        <entry key="app.logo">/images/logo.png</entry>
+        <entry key="btn.back">Back</entry>
+        <entry key="btn.next">Next</entry>
+        <entry key="btn.restart">Start Over</entry>
+        <entry key="btn.exit">Exit</entry>
+        <entry key="verdict.header">Final Verdict</entry>
+    </ui>
+
+    <questions>
+        <question key="Q_CATEGORY">What kind of preexisting relationship do you have with this person?</question>
+
+        <question key="Q_RELATION_PROFESSIONAL">Who is this person in your professional life?</question>
+        <question key="Q_COSTAR_PUBLICITY">Are you just trying to generate publicity and dispel certain rumors?</question>
+        <question key="Q_STALKER_RESTRAINING_ORDER">Is there a restraining order involved?</question>
+        <question key="Q_STALKER_LOVE">When are you gonna realize that I'm the only one who's ever gonna love you?!</question>
+        <question key="Q_THERAPIST_CRAZY">Are you crazy?</question>
+        <question key="Q_SOCIAL_WORKER_KIDS">Is this just an attempt to get your kids back?</question>
+        <question key="Q_LANDLORD_CITY">Do you live in either New York or San Francisco?</question>
+        <question key="Q_PHYSICIAN_HEALTH">Is your health at any serious risk?</question>
+        <question key="Q_JOB_SUCKS">Does your job suck?</question>
+        <question key="Q_STUDENT_TEACH_LEVEL">Where do you teach?</question>
+        <question key="Q_STUDENT_MINOR">Whoa. You're talking about having sex with a minor, right?</question>
+
+        <question key="Q_RELATION_OTHER">What kind of relationship is this?</question>
+        <question key="Q_GHOST_MOVIE">Like in that Demi Moore/Patrick Swayze movie?</question>
+        <question key="Q_GHOST_LIVING">Would you have dated this person when among the living?</question>
+        <question key="Q_EX_HOW_LONG">How long since they stopped dating?</question>
+        <question key="Q_EX_FRIENDS_OR_ENEMIES">Are they still friends? Or enemies?</question>
+        <question key="Q_CONSOLE_AGE">How old are you again?</question>
+        <question key="Q_CONSOLE_ALONE">Do you want to be alone for the rest of your life?</question>
+        <question key="Q_ANIMAL_SERIOUSLY">Seriously? Like, you want to date an animal?</question>
+        <question key="Q_ANIMAL_NOT_DATE">Ok, well, not "date" per se, but...</question>
+        <question key="Q_ANIMAL_FARMER">Are you a farmer?</question>
+        <question key="Q_LOVEBOT_JAPAN">Do you live in Japan?</question>
+        <question key="Q_LOVEBOT_MOVE">Will you please move there to make the rest of us feel better?</question>
+
+        <question key="Q_PERSONAL_RELATED">Are you related?</question>
+        <question key="Q_RELATED_BY_BLOOD">By blood?</question>
+        <question key="Q_RELATION_BLOOD">How are you related by blood?</question>
+        <question key="Q_DISTANT_LOVE_OR_DESPERATE">Are you really in love or just desperate?</question>
+        <question key="Q_DISTANT_SOUTH">Do you live in a sparsely populated area? Or the South?</question>
+        <question key="Q_RELATION_NON_BLOOD">How are you related (not by blood)?</question>
+        <question key="Q_STEP_PARENTS_MARRIED">Are the parents still married?</question>
+        <question key="Q_STEP_WOODY_ALLEN">Are you Woody Allen?</question>
+        <question key="Q_STEP_GREW_UP">Did you grow up together, like from childhood?</question>
+
+        <question key="Q_RELATION_PERSONAL_UNRELATED">Who is this person to you?</question>
+        <question key="Q_MISSED_LONELY">How lonely are you?</question>
+        <question key="Q_SIBLING_CRAZY">Are you crazy?</question>
+        <question key="Q_DEALER_HIGH">Do you wanna get high?</question>
+        <question key="Q_ROOMMATE_DRAMA">Do you like drama?</question>
+        <question key="Q_SOULMATE_DONE">Are you done having sex with other people?</question>
+        <question key="Q_CELLMATE_CHOICE">Do you really have a choice in the matter?</question>
+    </questions>
+
+    <options>
+        <option key="YES">Yes</option>
+        <option key="NO">No</option>
+        <option key="CONTINUE">Continue</option>
+
+        <option key="PROFESSIONAL">Professional</option>
+        <option key="OTHER">Other</option>
+        <option key="PERSONAL">Personal</option>
+
+        <option key="COSTAR">It's my costar</option>
+        <option key="STALKER">It's my stalker</option>
+        <option key="THERAPIST">It's my therapist</option>
+        <option key="SOCIAL_WORKER">It's my social worker</option>
+        <option key="LANDLORD">It's my landlord</option>
+        <option key="PHYSICIAN">It's my physician</option>
+        <option key="BOSS_COWORKER">It's my boss/coworker</option>
+        <option key="PROFESSOR">It's my professor</option>
+        <option key="STUDENT">It's my student</option>
+        <option key="TEACHER">It's my teacher</option>
+
+        <option key="TODAY">Today!</option>
+        <option key="NEVER">Never</option>
+        <option key="MAYBE_A_LITTLE">Maybe, a little</option>
+        <option key="I_DONT_THINK_SO">I don't think so</option>
+        <option key="COLLEGE">College</option>
+        <option key="ANYTHING_BELOW_COLLEGE">Anything below college</option>
+        <option key="YEAH">Yeah</option>
+        <option key="NO_OF_COURSE_NOT">No, of course not</option>
+
+        <option key="GHOST">It's a ghost that's been haunting me</option>
+        <option key="BEST_FRIENDS_EX">It's my best friend's ex</option>
+        <option key="GAME_CONSOLE">It's my Xbox/Wii/PlayStation</option>
+        <option key="PET_ANIMAL">It's my pet or other animal</option>
+        <option key="LOVEBOT">It's my lovebot</option>
+
+        <option key="YES_EXACTLY_LIKE_THAT">Yes, exactly like that!</option>
+        <option key="NO_NOTHING_LIKE_THAT">No, it's really nothing like that!</option>
+        <option key="TECHNICALLY_HAVENT">Well, technically, they haven't, really...</option>
+        <option key="BEEN_AWHILE">Oh, it's been awhile</option>
+        <option key="SWORN_TO_KILL">They have sworn to kill each other on sight</option>
+        <option key="FRIENDLY_ENOUGH">They're friendly enough</option>
+        <option key="UNDER_18">I'm under 18</option>
+        <option key="OVER_18">I'm over 18</option>
+
+        <option key="CLOSE_BLOOD_RELATIVE">It's my brother, sister, first cousin, aunt, uncle, parent, grandparent, or child</option>
+        <option key="DISTANT_BLOOD_RELATIVE">It's my second cousin, half-cousin or more distant</option>
+        <option key="GOD_SO_DESPERATE">God, I am so desperate</option>
+        <option key="REALLY_LOVE">No, it's really love, I'm sure</option>
+        <option key="BROTHERS_WIFES_COUSIN">It's my brother's wife's cousin, if you can believe it</option>
+        <option key="STEP_OR_ADOPTED">It's my step or adopted sibling or child</option>
+
+        <option key="MISSED_CONNECTION">It's my missed connection</option>
+        <option key="BEST_FRIENDS_SIBLING">It's my best friend's sibling</option>
+        <option key="DEALER">It's my dealer</option>
+        <option key="ROOMMATE">It's my roommate</option>
+        <option key="SOULMATE">It's my soulmate</option>
+        <option key="CELLMATE">It's my cellmate</option>
+        <option key="DUNGEON_MASTER">It's my dungeon master</option>
+        <option key="HIGH_SCHOOL_CRUSH">It's my high school crush</option>
+
+        <option key="A_LITTLE">A little</option>
+        <option key="NOT_AT_ALL">Not at all</option>
+    </options>
+
+    <verdicts>
+        <verdict key="VERDICT_HI_ROBERT_PATTINSON" image="/images/verdict_hi_robert_pattinson.png">Hi, Robert Pattinson.</verdict>
+        <verdict key="VERDICT_SEX_TAPE" image="/images/verdict_sex_tape.png">Not advised, but we'll allow it if you make a sex tape.</verdict>
+        <verdict key="VERDICT_DO_WHATEVER_IT_TAKES" image="/images/verdict_do_whatever_it_takes.png">Do whatever it takes.</verdict>
+        <verdict key="VERDICT_PROBABLY_BETTER_NOT" image="/images/verdict_probably_better_not.png">Probably better not.</verdict>
+        <verdict key="VERDICT_GO_FOR_IT_ICONS" image="/images/verdict_go_for_it_icons.png">Go for it!</verdict>
+        <verdict key="VERDICT_BAD_LIAR" image="/images/verdict_bad_liar.png">You're a bad liar.</verdict>
+        <verdict key="VERDICT_AWESOME_ROOMMATE" image="/images/verdict_awesome_roommate.png">Awesome! Leaving the house and putting on clothes are two of the worst parts of dating, so this is actually one of the better decisions you'll ever make! Go for it!</verdict>
+        <verdict key="VERDICT_PRETTY_OBVIOUS" image="/images/verdict_pretty_obvious.png">Well, it's pretty obvious, but go ahead and give it a shot.</verdict>
+        <verdict key="VERDICT_DUNGEON_MASTER" image="/images/verdict_dungeon_master.png">Yes, for the love of God, someone please have sex with the Dungeon Master!</verdict>
+        <verdict key="VERDICT_MISSED_THE_POINT" image="/images/verdict_missed_the_point.png">You've missed the point of this chart. And you disgust me.</verdict>
+        <verdict key="VERDICT_FUCK_THAT_GHOST" image="/images/verdict_fuck_that_ghost.png">Fuck that ghost.</verdict>
+        <verdict key="VERDICT_ABSOLUTELY_NOT" image="/images/verdict_absolutely_not.png">Absolutely not!!!</verdict>
+        <verdict key="VERDICT_CLEAR_WITH_FRIEND" image="/images/verdict_clear_with_friend.png">Clear it with your friend first. Bros before hos, right? Or vice versa, as the case may be.</verdict>
+        <verdict key="VERDICT_GAME_ON" image="/images/verdict_game_on.png">It's for the best right now. Game on!</verdict>
+        <verdict key="VERDICT_TAKE_A_SHOWER" image="/images/verdict_take_a_shower.png">Put down the controller and go take a shower. Your genitals will thank you.</verdict>
+        <verdict key="VERDICT_KEEP_ON_DOWNLOW" image="/images/verdict_keep_on_downlow.png">I guess it's ok, but you should probably keep it on the downlow.</verdict>
+        <verdict key="VERDICT_THOUGHT_CRIME" image="/images/verdict_thought_crime.png">Thought-crime! Our agents have been sent to your location. Resistance is useless.</verdict>
+        <verdict key="VERDICT_HANG_IN_THERE" image="/images/verdict_hang_in_there.png">Hang in there, pal. You'll meet someone else.</verdict>
+        <verdict key="VERDICT_MAKE_IT_HAPPEN" image="/images/verdict_make_it_happen.png">Make it happen, captain.</verdict>
+    </verdicts>
+</resources>
