@@ -1,6 +1,6 @@
 # Can We Date? — Drools Project
 
-## Wymagania
+## Wymagania 
 
 - **Eclipse IDE** (z wtyczką Drools)
 - **Java JDK 11**
